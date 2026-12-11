@@ -24,6 +24,30 @@
           "value": "这个问题研究具有指定局部符号对称性的双体酉算符能否在每个乘积输入上产生纠缠。"
         }
       },
+      "review": {
+        "boundary_cases": "The exclusion of dimension zero ensures an input exists. Dimension one is in the domain of the existence question, and the product condition rules out witnesses there.",
+        "correspondence": {
+          "conclusion": "There exists one dimension and one operator whose output for every nonzero product vector fails to admit a product decomposition.",
+          "correspondence": "A tensor basis indexed by finite ordered pairs identifies the abstract operator with its square matrix. Entrywise sign conjugation and matrix action give the two remaining Lean conditions.",
+          "definitions": "Definition Two dot One uses one real diagonal orthogonal matrix in both tensor slots. A universal entangler maps every product pure input to an entangled pure output.",
+          "hypotheses": "The two local spaces have the same positive finite dimension over the complex numbers. The operator is unitary, and each diagonal sign can be chosen independently within the shared sign matrix.",
+          "reviewer": "site-review-LulcygcJ0WYl8o4xcyKRKyznmRTMxlMinUCnqDQVUO0",
+          "scope": "The statement concerns existence for some dimension over the entire invariant unitary class. It preserves the paper’s restrictions and leaves the dimension of a possible witness open.",
+          "source_statement": "The third open problem in Section Eight of the first arXiv version asks whether universal entanglers exist among locally diagonal orthogonal invariant unitary operators."
+        },
+        "dependencies": "The formal target imports Mathlib for finite index types, complex matrices and vectors, adjoints, and finite sums. The source comparison uses Definition Two dot One and the standard product criterion for pure states.",
+        "domains": "The dimension is a positive natural number, the operator is a complex square matrix on a pair of finite coordinate sets, and all input and output factors are complex coordinate vectors.",
+        "evidence": {
+          "audit_sha256": "d863ffbf4116fde2d570146ed5062e2bdd3cc6c98883c590a0d935013a24ce95",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b3e992443bd90523f79b5099e7b0cfe324f0b4a916a888b177e91949c944006d"
+        },
+        "nonvacuity": "A positive dimension has coordinate basis vectors. Their products are nonzero, and a unitary image of any nonzero product is again nonzero.",
+        "preparer": "site-publication-b0dfa25824a517d4ab3a12dab1261db281b39a21",
+        "reviewer": "site-review-LulcygcJ0WYl8o4xcyKRKyznmRTMxlMinUCnqDQVUO0",
+        "source_sha256": "488858c589c430d8a511660127f3605eb0e1d09ab5352c98262a3d44a4dd6d81",
+        "target_digest": "5bbead552b17924925007140f9fd3e80f085cff2bb16ca9d5ef10a82f316718a"
+      },
       "source": {
         "authors": [
           "Satvik Singh",
@@ -35,7 +59,7 @@
         "revision": "b0dfa25824a517d4ab3a12dab1261db281b39a21",
         "sha256": "488858c589c430d8a511660127f3605eb0e1d09ab5352c98262a3d44a4dd6d81"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5bbead552b17924925007140f9fd3e80f085cff2bb16ca9d5ef10a82f316718a"
     }
   }

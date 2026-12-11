@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a positive integer $d$",
+      "id": "positive-common-dimension",
+      "lean_fragment": "  ∃ d : ℕ, 0 < d ∧\n    ∃ U : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "unitary operator $U$ on $\\mathbb{C}^d\\otimes\\mathbb{C}^d$",
+      "id": "unitary-operator",
+      "lean_fragment": "    ∃ U : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n      U.conjTranspose * U = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An operator $U$ is locally diagonal orthogonal invariant if\n$$\n(D\\otimes D)U(D^{\\mathsf T}\\otimes D^{\\mathsf T})=U\n$$\nfor every real diagonal matrix $D$ of order $d$ with diagonal entries in $\\{-1,1\\}$.",
+      "id": "local-diagonal-orthogonal-invariance",
+      "lean_fragment": "      (∀ signs : Fin d → ℂ,\n        (∀ i, signs i = 1 ∨ signs i = -1) →\n        ∀ p q : Fin d × Fin d,\n          (signs p.1 * signs p.2) * U p q * (signs q.1 * signs q.2) = U p q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entanglement condition means that for all nonzero $x,y\\in\\mathbb{C}^d$ there are no $a,b\\in\\mathbb{C}^d$ with $U(x\\otimes y)=a\\otimes b$.",
+      "id": "universal-product-input-entanglement",
+      "lean_fragment": "      (∀ x y : Fin d → ℂ, x ≠ 0 → y ≠ 0 →\n        ¬ ∃ a b : Fin d → ℂ, ∀ p : Fin d × Fin d,\n          Finset.univ.sum (fun q : Fin d × Fin d => U p q * (x q.1 * y q.2)) =\n            a p.1 * b p.2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b0dfa25824a517d4ab3a12dab1261db281b39a21",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for one positive local dimension and one unitary operator. It expresses sign invariance entry by entry and tests every nonzero product input for an entangled output.",
+      "credit": "Satvik Singh and Ion Nechita posed the symmetry-restricted existence question. They cite Jianxin Chen, Runyao Duan, Zhengfeng Ji, Mingsheng Ying, and Jun Yu for universal entanglers.",
+      "motivation": "The question asks whether a unitary operator on two equal finite-dimensional complex systems can entangle every product input while respecting the same diagonal sign symmetry on both systems.",
+      "statement": "Does there exist a positive integer $d$ and a unitary operator $U$ on $\\mathbb{C}^d\\otimes\\mathbb{C}^d$ that is locally diagonal orthogonal invariant and sends every nonzero product vector to an entangled vector?",
+      "title": "Does the local diagonal orthogonal invariant class contain a universal entangler?"
+    },
+    "zh": {
+      "contribution": "形式化命题要求存在一个正的局部维数和一个酉算符，逐项表达对角符号对称性，并检验每个非零乘积输入的输出都无法分解为乘积向量。",
+      "credit": "Satvik Singh 与 Ion Nechita 提出了带这一对角符号对称性限制的存在性问题。原文引用 Jianxin Chen、Runyao Duan、Zhengfeng Ji、Mingsheng Ying 与 Jun Yu 关于通用纠缠算符的工作。",
+      "motivation": "这道题询问两个维数相同的有限维复量子系统能否拥有一个对两侧施加同一对角符号矩阵时保持不变、并能使每个乘积输入产生纠缠的酉算符。",
+      "statement": "是否存在一个正整数 $d$ 和一个作用在 $\\mathbb{C}^d\\otimes\\mathbb{C}^d$ 上的酉算符 $U$，使它具有局部对角正交不变性，并将每个非零乘积向量送到纠缠向量？",
+      "title": "局部对角正交不变类中是否存在通用纠缠算符？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-192526-0AA1-UniversalEntanglersWithLocalDiagonalOrthogonalInvariance",
+  "review_scope": {
+    "boundary_cases": "The exclusion of dimension zero ensures an input exists. Dimension one is in the domain of the existence question, and the product condition rules out witnesses there.",
+    "correspondence": {
+      "conclusion": "There exists one dimension and one operator whose output for every nonzero product vector fails to admit a product decomposition.",
+      "correspondence": "A tensor basis indexed by finite ordered pairs identifies the abstract operator with its square matrix. Entrywise sign conjugation and matrix action give the two remaining Lean conditions.",
+      "definitions": "Definition Two dot One uses one real diagonal orthogonal matrix in both tensor slots. A universal entangler maps every product pure input to an entangled pure output.",
+      "hypotheses": "The two local spaces have the same positive finite dimension over the complex numbers. The operator is unitary, and each diagonal sign can be chosen independently within the shared sign matrix.",
+      "reviewer": "site-review-LulcygcJ0WYl8o4xcyKRKyznmRTMxlMinUCnqDQVUO0",
+      "scope": "The statement concerns existence for some dimension over the entire invariant unitary class. It preserves the paper’s restrictions and leaves the dimension of a possible witness open.",
+      "source_statement": "The third open problem in Section Eight of the first arXiv version asks whether universal entanglers exist among locally diagonal orthogonal invariant unitary operators."
+    },
+    "dependencies": "The formal target imports Mathlib for finite index types, complex matrices and vectors, adjoints, and finite sums. The source comparison uses Definition Two dot One and the standard product criterion for pure states.",
+    "domains": "The dimension is a positive natural number, the operator is a complex square matrix on a pair of finite coordinate sets, and all input and output factors are complex coordinate vectors.",
+    "nonvacuity": "A positive dimension has coordinate basis vectors. Their products are nonzero, and a unitary image of any nonzero product is again nonzero.",
+    "preparer": "site-publication-b0dfa25824a517d4ab3a12dab1261db281b39a21",
+    "reviewer": "site-review-LulcygcJ0WYl8o4xcyKRKyznmRTMxlMinUCnqDQVUO0",
+    "source_sha256": "488858c589c430d8a511660127f3605eb0e1d09ab5352c98262a3d44a4dd6d81",
+    "target_digest": "5bbead552b17924925007140f9fd3e80f085cff2bb16ca9d5ef10a82f316718a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Satvik Singh",
+      "Ion Nechita"
+    ],
+    "locator": "Section Eight, page eighteen, third item in the list of open problems in the first arXiv version. Section Two, page three, Definition Two dot One gives the symmetry condition.",
+    "path": "README.md",
+    "prior_credit": "Satvik Singh and Ion Nechita posed the question for this symmetry class. Their conclusion cites Jianxin Chen, Runyao Duan, Zhengfeng Ji, Mingsheng Ying, and Jun Yu for universal entanglers.",
+    "revision": "b0dfa25824a517d4ab3a12dab1261db281b39a21",
+    "sha256": "488858c589c430d8a511660127f3605eb0e1d09ab5352c98262a3d44a4dd6d81"
+  },
+  "source_digest": "488858c589c430d8a511660127f3605eb0e1d09ab5352c98262a3d44a4dd6d81",
+  "sources": {
+    "README.md": {
+      "sha256": "488858c589c430d8a511660127f3605eb0e1d09ab5352c98262a3d44a4dd6d81"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ d : ℕ, 0 < d ∧\n    ∃ U : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n      U.conjTranspose * U = 1 ∧\n      (∀ signs : Fin d → ℂ,\n        (∀ i, signs i = 1 ∨ signs i = -1) →\n        ∀ p q : Fin d × Fin d,\n          (signs p.1 * signs p.2) * U p q * (signs q.1 * signs q.2) = U p q) ∧\n      (∀ x y : Fin d → ℂ, x ≠ 0 → y ≠ 0 →\n        ¬ ∃ a b : Fin d → ℂ, ∀ p : Fin d × Fin d,\n          Finset.univ.sum (fun q : Fin d × Fin d => U p q * (x q.1 * y q.2)) =\n            a p.1 * b p.2)\n",
+    "state": "preparing",
+    "target_digest": "5bbead552b17924925007140f9fd3e80f085cff2bb16ca9d5ef10a82f316718a"
+  },
+  "target_id": "proposition"
+}
