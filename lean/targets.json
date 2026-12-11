@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-192526-0AA1-UniversalEntanglersWithLocalDiagonalOrthogonalInvariance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a positive integer $d$ and a unitary operator $U$ on $\\mathbb{C}^d\\otimes\\mathbb{C}^d$ that is locally diagonal orthogonal invariant and sends every nonzero product vector to an entangled vector?",
+          "title": "Does the local diagonal orthogonal invariant class contain a universal entangler?",
+          "value": "The question asks whether a bipartite unitary with a prescribed local sign symmetry can generate entanglement on every product input."
+        },
+        "zh": {
+          "statement": "是否存在一个正整数 $d$ 和一个作用在 $\\mathbb{C}^d\\otimes\\mathbb{C}^d$ 上的酉算符 $U$，使它具有局部对角正交不变性，并将每个非零乘积向量送到纠缠向量？",
+          "title": "局部对角正交不变类中是否存在通用纠缠算符？",
+          "value": "这个问题研究具有指定局部符号对称性的双体酉算符能否在每个乘积输入上产生纠缠。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Satvik Singh",
+          "Ion Nechita"
+        ],
+        "locator": "Section Eight, page eighteen, third item in the list of open problems in the first arXiv version. Section Two, page three, Definition Two dot One gives the symmetry condition.",
+        "path": "README.md",
+        "prior_credit": "Satvik Singh and Ion Nechita posed the question for this symmetry class. Their conclusion cites Jianxin Chen, Runyao Duan, Zhengfeng Ji, Mingsheng Ying, and Jun Yu for universal entanglers.",
+        "revision": "b0dfa25824a517d4ab3a12dab1261db281b39a21",
+        "sha256": "488858c589c430d8a511660127f3605eb0e1d09ab5352c98262a3d44a4dd6d81"
+      },
+      "state": "preparing",
+      "target_digest": "5bbead552b17924925007140f9fd3e80f085cff2bb16ca9d5ef10a82f316718a"
+    }
+  }
 }
