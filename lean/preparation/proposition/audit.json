@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positivity excludes dimension zero. Dimension one remains in the domain and cannot supply a witness because every nonzero vector there is a product vector.",
+      "clause": "positive-common-dimension",
+      "conclusion": "A single witness dimension and a single operator suffice when the operator satisfies unitarity, sign invariance, and the universal product-input condition.",
+      "definitions": "Pairs of finite indices label the tensor product of the two copies of the same finite complex coordinate space.",
+      "dependencies": "Natural numbers give the finite dimension, finite types give the coordinate indices, and ordered pairs identify the two tensor slots.",
+      "hypotheses": "Positivity appears as an explicit condition on the dimension. Both tensor factors and both matrix index sets use that same dimension.",
+      "nonvacuity": "Every positive dimension provides nonzero product inputs through the coordinate basis. The identity matrix illustrates that the dimension and symmetry conditions are compatible.",
+      "quantifiers": "One positive natural number is existentially quantified first. One operator in the corresponding common local dimension is existentially quantified under that choice.",
+      "scope_and_credit": "Singh and Nechita ask for existence within their equal-local-dimension family in the third open problem of Section Eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive one-dimensional case gives a scalar of modulus one. In all admitted dimensions the condition makes the operator injective.",
+      "clause": "unitary-operator",
+      "conclusion": "The adjoint is the left factor, and its product with the matrix is the identity. This is equivalent to unitarity because the matrix is square and finite-dimensional.",
+      "definitions": "The complex square matrix has rows and columns indexed by the tensor-product basis. Its conjugate transpose is the adjoint in that basis.",
+      "dependencies": "Mathlib supplies complex square matrices, matrix multiplication, conjugate transpose, and the identity matrix. Finite-dimensional linear algebra gives the equivalence with unitarity.",
+      "hypotheses": "The matrix acts on a finite-dimensional complex vector space and has the same finite row and column type, so a left inverse also gives an inverse on the other side.",
+      "nonvacuity": "Unitarity is realizable by the identity matrix and guarantees that a nonzero product input produces a nonzero output.",
+      "quantifiers": "The operator is chosen once for the witness dimension, ahead of the subsequent universal quantifiers on signs and input vectors.",
+      "scope_and_credit": "The complex bipartite unitary group is the setting of Singh and Nechita. Their Section Eight question applies to the full locally diagonal orthogonal invariant part of that group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-positive sign list is always allowed, and the universal quantifier also includes every mixed sign list in the dimensions where such a list exists.",
+      "clause": "local-diagonal-orthogonal-invariance",
+      "conclusion": "The row sign product multiplies the matrix entry on the left and the column sign product multiplies it on the right. Equality with the original entry gives the paper’s conjugation condition.",
+      "definitions": "A real diagonal orthogonal matrix has a positive or negative unit entry at each diagonal position and coincides with its transpose. The same sign list determines the matrix in both tensor factors.",
+      "dependencies": "The tensor product of two identical diagonal matrices is diagonal in the paired basis, with each diagonal entry given by the product of its two coordinate signs.",
+      "hypotheses": "Each sign is exactly either positive one or negative one. These are precisely the diagonal entries allowed in Definition Two dot One, also when viewed as complex scalars.",
+      "nonvacuity": "Every allowed list determines a diagonal orthogonal matrix and every such matrix yields a list. This includes the identity and covers the full sign group.",
+      "quantifiers": "For each assignment of signs to coordinates, the equation must hold for all tensor-product basis row and column indices.",
+      "scope_and_credit": "The local diagonal orthogonal invariant condition is the last row of Definition Two dot One in Singh and Nechita, with their universal group quantifier immediately below it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An output factor equal to zero would give the zero vector, which unitarity excludes for an admitted input. The quantifier includes all product inputs with zeros in individual coordinates.",
+      "clause": "universal-product-input-entanglement",
+      "conclusion": "No pair of output factors can reproduce the output at every coordinate, so the same operator sends every nonzero product vector to an entangled vector.",
+      "definitions": "The coordinates of a simple tensor are products of the factor coordinates. Summing over the input basis gives ordinary matrix action, and a nonzero output is entangled precisely when it is not a simple tensor.",
+      "dependencies": "This formulation uses the standard pure-state product criterion and the finite sum for matrix action. It depends on the unitary clause to exclude a zero output.",
+      "hypotheses": "Each input factor is nonzero. It can be normalized to a unit vector, with any resulting nonzero scalar absorbed into a factor when testing the output for product form.",
+      "nonvacuity": "Coordinate basis vectors give admissible inputs in every positive dimension. Since the operator is unitary, the condition tests a nonzero pure output for every such pair.",
+      "quantifiers": "For every pair of nonzero complex vectors, the target rules out the existence of two complex output factors that satisfy the coordinate equality simultaneously.",
+      "scope_and_credit": "Singh and Nechita pose the symmetry-restricted existence question and credit Chen, Duan, Ji, Ying and Yu for the notion of a universal entangler.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b3e992443bd90523f79b5099e7b0cfe324f0b4a916a888b177e91949c944006d",
+  "repository": "lean4human/L4H-20261211-192526-0AA1-UniversalEntanglersWithLocalDiagonalOrthogonalInvariance",
+  "reviewer_operation": "site-review-LulcygcJ0WYl8o4xcyKRKyznmRTMxlMinUCnqDQVUO0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper introduces a bipartite unitary group with two copies of the same finite local space and asks in its third concluding open item whether that invariant class contains a universal entangler. The four anchors account for the common positive dimension, finite square unitarity, simultaneous conjugation by the same diagonal sign matrix in both factors, and exclusion of every product decomposition for every nonzero product input. The positive existence direction and the source authors are preserved.",
+  "source_digest": "488858c589c430d8a511660127f3605eb0e1d09ab5352c98262a3d44a4dd6d81",
+  "target_id": "proposition"
+}
