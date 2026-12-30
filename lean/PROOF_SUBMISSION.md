@@ -51,11 +51,29 @@ theorem wishpool_solution : wishpool_target_prop := by
 ```
 
 For a disproof, declare `wishpool_disproof : ¬ wishpool_target_prop` instead.
+If line two of `Target.lean` starts with `-- mathesis-named-answer-v1:`,
+define `wishpool_answer : wishpool_answer_type` in the solution and prove
+`wishpool_solution : wishpool_answer_spec wishpool_answer`. Use an explicit
+answer whose dependencies satisfy the target's declared restrictions, including
+dependencies reached through helpers.
+[Named-answer contract](https://github.com/the-omega-institute/mathesis/blob/cf9d775bf15aa5f62dc9b0f89fcf0de95401c122/sdk/proof-harness/README.md#named-answers-to-open-questions)
+
+若 `Target.lean` 第二行以 `-- mathesis-named-answer-v1:` 开头，请在
+`Solution.lean` 中定义 `wishpool_answer : wishpool_answer_type`，并证明
+`wishpool_solution : wishpool_answer_spec wishpool_answer`。答案须明确给出，
+答案及其辅助声明的依赖都须满足目标登记的限制。
+
 Helpers belong under `lean/proofs/TARGET_ID/Modules/`; a helper at
 `Modules/Helpers/Bounds.lean` is imported as `Helpers.Bounds`. Submit one target
 per PR, including all helpers needed by the proof. Do not leave `sorry`, proof
 holes or new axioms. Keep source, target, registry, dependencies and workflow
 policy fixed. Changes to those require the owner's separate maintenance route.
+
+The first solution PR may also include one [solution paper](../docs/layer-lean4human/SOLUTION-PAPER.md).
+Stage only `paper/note.tex` in addition to the Lean files. After the first solution
+lands, use a new PR from current `main` changing only that file. Link the original
+solution and receipt and keep the contributor and license declarations. The
+proof checklist below applies to PRs that change Lean.
 
 Enable Actions in your fork. Review the diff, stage the intended proof files and
 push your branch:
@@ -73,11 +91,11 @@ git push -u origin HEAD
 Open **Paper target contribution** in your fork’s Actions tab. Choose the run
 for the branch and commit you pushed and open its **Fork proof precheck** job. If you enabled Actions after the push, select
 **Run workflow** and choose that branch. Read the failed Lean step to fix a
-rejected solution, then push the correction. The check sandbox gives Lean and the
-second kernel 5 GB of memory and 2 CPUs. A large kernel computation, such as a
-`decide +kernel` certificate, can pass locally and still be killed there with
-“nanoda exited with 137”. Split it into smaller lemmas. Once the precheck succeeds, open
-a PR against the topic’s registered default branch.
+rejected solution, then push the correction. The container limits each
+check to 5 GiB of memory, 2 CPUs and 128 processes. If a large computation such as a
+`decide +kernel` certificate exceeds these limits, split it into smaller lemmas.
+Once the precheck succeeds, open a PR against the topic’s registered default
+branch. Only the topic’s formal check produces the proof receipt.
 
 If you opened a PR early, wait for the precheck to pass on your latest commit.
 Then close the old PR and open a new one from the same branch, or click
@@ -122,9 +140,10 @@ In `Solution.lean`:
 - Every line that contains the letters `import` must be exactly
   `import Module.Name` for an allowed module. The word “important” in a comment
   fails.
-- The file has `import Target` on its own line, declares exactly one of
-  `theorem wishpool_solution` and `theorem wishpool_disproof`, and is at most
-  1 MB.
+- The file has `import Target` on its own line and is at most 1 MB. For a
+  proposition, declare exactly one of `theorem wishpool_solution` and
+  `theorem wishpool_disproof`. For a named answer, define `wishpool_answer`
+  and declare `theorem wishpool_solution`.
 
 Helpers under `Modules/` may use `namespace`, `section` and `end`, and may
 contain `#` inside comments as long as the file has no string literal. The rest
@@ -165,7 +184,8 @@ To reproduce the verified run, replace `dev` with `8ec9d308d732c0a05e77de302dd3a
 > lean/proofs/TARGET_ID/Solution.lean and optional helpers in that target's Modules
 > directory. Preserve the exact target, source, environment and trusted CI. Use
 > wishpool_solution for the exact proposition or wishpool_disproof for its
-> negation. Submit no sorry, proof holes or new axioms. Review the complete Git
+> negation. For a named-answer target, define wishpool_answer and prove
+> wishpool_solution for that answer. Submit no sorry, proof holes or new axioms. Review the complete Git
 > diff and report actual checks and remaining failures. A local check or an AI's
 > statement of success is not a trusted proof receipt. Open an ordinary proof PR
 > only when authorized by the contributor.
@@ -186,7 +206,7 @@ Third-party sources and licenses, if any:
 - [ ] I have the rights to license my original contributions in this proof PR under CC BY 4.0. I grant that license and have identified any incorporated third-party material and its license.
 ```
 
-- [ ] Only this target's `Solution.lean` and optional `Modules/**/*.lean` changed.
+- [ ] Changes are limited to this target's `Solution.lean`, optional `Modules/**/*.lean` and, for a first solution, optional `paper/note.tex`.
 - [ ] The declaration has the full fixed proposition or its exact negation.
 - [ ] Every helper is included; no target/policy edits, holes or new axioms.
 
@@ -206,9 +226,10 @@ For an Agent-assisted proof, update, issue, review or comment, follow the reposi
 | Check | Actual success / meaningful failure |
 | --- | --- |
 | Exact trusted input | The base registry, original source blob, fixed target bytes/digest, environment and checker pin bind repository, PR, contributor, base/head and input digest. A stale or changed binding fails. |
-| Proof-only scope | One ready target and its proof/helpers. A proof mixed with a target, source, dependency, workflow or other target edit fails planning. A maintenance-only green check has no proof shard and awards no proof credit. |
-| Restricted execution | The trusted base workflow reads candidate Git objects as data. Candidate Lean runs in a credential-free offline, resource-bounded sandbox; candidate scripts and workflows never execute on the host. |
-| Exact theorem and escapes | Comparator requires the exact proposition or negation, Lean kernel and NanoDa acceptance, permitted standard axioms only, and the existing independent compiler checks. Wrong types, `sorry`, new axioms, forbidden syntax/imports ([text rules](#text-rules-checked-before-lean-runs)) or a missing sandbox/checker fail closed. |
+| Submission scope | One ready target and its proof/helpers, with an optional paper on first submission. A follow-up paper alone earns no new proof credit. A proof mixed with a target, source, dependency, workflow or other target edit fails planning. A maintenance-only green check has no proof shard and awards no proof credit. |
+| Restricted execution | The trusted base workflow reads candidate Git objects as data. It runs Lean without credentials in a resource-limited container with a read-only root filesystem and writable scratch space. It drops all capabilities and prevents privilege escalation. Network isolation is optional. Candidate scripts and workflows never execute on the host. |
+| Required proof checks | Lean 4 must compile the submission. The checker must match the exact proposition or its negation and allow only permitted standard axioms. A wrong type, `sorry`, a new axiom, [forbidden syntax or imports](#text-rules-checked-before-lean-runs) or a missing container or checker blocks acceptance. |
+| Optional checks | The default build omits a second Lean kernel replay and NanoDa. The extra examples are disabled by default. Report a pass only when the same run attempt records that the check ran and succeeded. The presence of `kernel.log` alone does not establish replay. |
 | Original evidence | Preserve `plan.json`, `receipt.json`, `kernel.log`, actual workflow/run/attempt and artifact digest. The publisher validates and retains the original assets at `paper-proof-pr-<number>-<head>`; another target/head's receipt cannot substitute. |
 | Contribution and credit | A conforming proof needs no repeated mathematical approval. Mathesis consumes the preserved original evidence, attributes the actual contributor and applies existing eligibility/deduplication rules. A green badge alone is not the evidence or a promise of a ranked point. |
 
@@ -237,17 +258,19 @@ theorem wishpool_solution : wishpool_target_prop := by
 `theorem wishpool_solution : True := by trivial` proves the wrong proposition
 and must fail even though it elaborates. Leaving `sorry` must fail; adding an
 axiom must fail; changing `Target.lean` to make a proof work must fail planning.
-The existing `paper-self-test` exercises a real correct proof and a wrong-type
-proof in the prepared Linux sandbox. Native tests cover tampering and stale
-receipt bindings. The examples here are not records of running those checks.
+The `paper-self-test` step checks synthetic examples such as the correct proof
+and the wrong-type proof. It runs only on eligible non-PR runs when
+`vars.ENABLE_PAPER_FIXTURES == 'true'`. Leave it disabled for Lean4Human.
+Each submission still needs its own target check and original proof receipt.
 
 ### 使用 trureturing 定理
 
 题仓默认使用 Mathlib。在本题 `Solution.lean` 的第一行写 `-- trureturing-ref: dev`，即可为这份证明启用官方 trureturing 的 `dev` 分支。也可以将 `dev` 替换为官方分支、标签或完整提交 SHA。把要用的模块导入本题解答或辅助文件。Fork 预检解析上游提交，题仓正式验证使用同一提交。要复验旧证明，可填入原始证明计划中的完整 SHA。上面的欧几里得引理示例只需导入 `D5.S3.Arith.EuclidLemma`，其中用到的素数定义来自 OmegaMath。[完整解答](#use-a-theorem-from-trureturing)
 
 中文：选择一个已就绪的目标，阅读完整命题、用途和原始来源。可使用自己的
-编辑器或 AI，只修改该目标的 Solution.lean 和 Modules 辅助证明文件，然后
-向论文仓库提交普通 PR。无需先去上游认领；浏览器编辑器只是可选工具。
+编辑器或 AI，修改该目标的 Solution.lean 和 Modules 辅助证明文件，向题仓提交普通 PR。
+题仓的首解 PR 还可附一份自足的 UTF-8 文件 `paper/note.tex`，最大 256 KiB。
+首解合入后补稿，从当前 `main` 另开只改该文件的 PR，引用原解答和回执，保留署名和许可。无需先去上游认领；浏览器编辑器只是可选工具。
 PR 作者在正文确认对原创贡献采用 CC BY 4.0，并列出纳入的第三方材料及其许可。[内容共创协议](../PROJECT.md#内容共创协议)
 
 提交前注意检查器的文本规则：它在运行 Lean 之前按词扫描 `Solution.lean`，
@@ -256,5 +279,15 @@ PR 作者在正文确认对原创贡献采用 CC BY 4.0，并列出纳入的第�
 字样却不是单独一条导入的行（例如注释里的 important），都会导致预检失败。
 [完整列表](#text-rules-checked-before-lean-runs)
 
-以当前提交的 Mathesis paper proof 检查及原始证据为准；失败后在同一 PR
-修正。CI 核验准确命题，贡献归属和榜单资格按现有规则处理。
+题仓必须用 Lean 4 编译解答，核对证明的目标恰好是原命题或其否定，并检查所用公理是否在许可范围内。
+容器不带凭据，根文件系统只读，临时工作区可写。容器移除全部 Linux 权能，禁止提权，
+限制为 5 GiB 内存、2 个 CPU 和 128 个进程，不强制断网。
+
+默认构建关闭 NanoDa 和二次 Lean 内核回放。额外样例 `paper-self-test` 只在符合条件的
+非 PR 运行中且 `vars.ENABLE_PAPER_FIXTURES == 'true'` 时执行，Lean4Human 保持关闭。
+仅有 `kernel.log` 不能证明执行过回放。未执行的检查不能记为通过。
+Fork 预检和样例结果都不能代替当前提交的正式证明回执。
+
+查看当前提交的 Mathesis paper proof 正式检查，核对同一次运行、同一次尝试的
+`plan.json`、`proof-output/receipt.json` 和 `proof-output/kernel.log`。
+失败后在同一 PR 修正。贡献归属和榜单资格按现有规则处理。
