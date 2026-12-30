@@ -2,7 +2,7 @@
 
 1. Choose a ready target in `lean/targets.json`. Read its full statement, mathematical value and source, then the exact proposition in `lean/targets/TARGET_ID/Target.lean`.
 2. Fork/clone this paper repository and use your editor or your own AI to complete `lean/proofs/TARGET_ID/Solution.lean` and optional helpers under `lean/proofs/TARGET_ID/Modules/`. Replace `TARGET_ID` with the exact registry key.
-3. Open an ordinary pull request to this paper repository with only those changes. Read **Mathesis paper proof** on the current PR head and correct any rejection in the same PR.
+3. Open an ordinary pull request to this paper repository with those changes. The first solution can include [one optional paper](../docs/layer-lean4human/SOLUTION-PAPER.md). After acceptance submit the paper separately. Read **Mathesis paper proof** on the current PR head and correct any rejection in the same PR.
 
 The [proof-submission template](PROOF_SUBMISSION.md) gives the Git commands,
 copyable AI task, PR checklist, proof example, meaningful failures and exact CI
@@ -18,6 +18,15 @@ proof of the negation. A helper at `Modules/Helpers/Bounds.lean` is imported as
 `Helpers.Bounds`. For an open question either direction can resolve the target.
 A verified negation of a written result flags a source conflict. No `sorry`,
 proof holes or new axioms may remain in a submitted proof.
+
+For a named-answer target, `Target.lean` declares the answer type and
+correctness specification. In `Solution.lean`, define
+`wishpool_answer : wishpool_answer_type` and prove
+`wishpool_solution : wishpool_answer_spec wishpool_answer`.
+
+具名答案题在 `Target.lean` 登记答案类型和正确性条件。请在
+`Solution.lean` 中给出 `wishpool_answer`，再证明它满足
+`wishpool_answer_spec`。
 
 See the short [Mathesis contribution guide](https://github.com/the-omega-institute/mathesis/blob/develop/docs/CONTRIBUTE.md#prove-a-target-in-its-paper-repository)
 for the global task pool and the existing API alternative.

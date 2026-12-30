@@ -6,7 +6,7 @@
     "lean_toolchain": "leanprover/lean4:v4.35.0",
     "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
   },
-  "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
+  "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261211-192526-0AA1-UniversalEntanglersWithLocalDiagonalOrthogonalInvariance",
   "schema": "mathesis.paper-targets.v1",
   "targets": {
