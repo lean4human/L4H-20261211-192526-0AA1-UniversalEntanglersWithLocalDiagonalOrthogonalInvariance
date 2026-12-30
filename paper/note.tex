@@ -1,0 +1,182 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Universal entanglers with local diagonal orthogonal invariance},pdfauthor={Zijing Xu; The Omega Institute},pdfsubject={Universal entanglers; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\title{Universal entanglers with local diagonal orthogonal invariance}
+\author{Zijing Xu
+\and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
+\date{30 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% State the question, principal result, exact scope and proof idea.
+% Mention formal verification here only when it is part of the contribution.
+We construct a universal entangler with local diagonal orthogonal
+invariance for every equal local dimension at least four. An assumed
+product-to-product transition would determine entries in the active
+sign blocks and force algebraic dependence among their Cayley
+coordinates. The existence case in dimension four is verified in Lean.
+\end{abstract}
+
+% Private mathematical draft. The public priority and editorial decisions are recorded separately.
+\section{Introduction}
+
+A universal entangler sends every nonzero product vector to a nonproduct
+vector. Chen, Duan, Ji, Ying and Yu~\cite[Theorems~2--3]{chen}
+characterized dimension pairs that admit universal entanglers in the full
+unitary group. Singh and Nechita~\cite[Sec.~8, third question]{singh}
+asked whether such a unitary can respect local diagonal orthogonal
+invariance. We show that it can already in the least possible equal local
+dimension. The proof counts the entries that a single product-to-product
+transition would determine in the sign-invariant blocks.
+
+\section{Main result}
+
+\begin{theorem}\label{thm:main}
+For every integer \(d\geq4\) there is a unitary \(U\) on
+\(\mathbb C^d\otimes\mathbb C^d\) such that
+\[
+ (S\otimes S)U(S\otimes S)=U
+ \qquad\mbox{for every }S=\operatorname{diag}(\epsilon_1,\ldots,\epsilon_d),
+ \quad \epsilon_i\in\{1,-1\},
+\]
+and \(U(x\otimes y)\) is nonproduct for every pair of nonzero vectors
+\(x,y\in\mathbb C^d\). The least equal local dimension with this property
+is \(d=4\).
+\end{theorem}
+
+\begin{proof}
+On \(e_i\otimes e_j\) the sign action has character
+\(\epsilon\mapsto\epsilon_i\epsilon_j\). Its simultaneous eigenspaces
+consist of one diagonal block of size \(d\) and a block of size two for
+each unordered pair \(\{i,j\}\) with \(i\ne j\). In particular, a block
+diagonal unitary for this decomposition is sign-invariant. There are
+\(N=d^2+4\binom d2\) entries inside these blocks.
+
+For each block of size \(k\), choose a Hermitian \(k\times k\) matrix
+\(H\). Collect its \(k\) real diagonal entries and the real and imaginary
+parts of its strictly upper triangular entries for all blocks. Choose the
+resulting \(N\) real numbers algebraically independent over
+\(K=\mathbb Q(\mathrm i)\). Such a choice exists because the algebraic
+closure of any countable subfield is countable and the reals are
+uncountable. In each block take the matrix
+\[
+ V=(I+\mathrm i H)(I-\mathrm i H)^{-1}.
+\]
+The spectral theorem for \(H\) makes \(I-\mathrm i H\) invertible and
+\(V\) unitary. It also follows from \(V+I=2(I-\mathrm i H)^{-1}\) that
+\(H=-\mathrm i(V-I)(V+I)^{-1}\). The entries of \(V\) recover the entries
+of \(H\) over \(K\). The latter recover the real coordinates using
+\(H_{ii}\), \((H_{ij}+H_{ji})/2\) and
+\((H_{ij}-H_{ji})/(2\mathrm i)\) for \(i<j\). These formulas are rational
+operations over \(K\). The field generated over \(K\) by all entries of
+the assembled \(U\) thus has transcendence degree at least \(N\).
+
+Suppose that \(U(x\otimes y)=u\otimes v\) for nonzero factors. Write
+\(I,J\) for the supports of \(x,y\), with sizes \(a,b\), and let
+\(c=|I\cap J|\). Call a block active when its input projection is
+nonzero. Its output projection is nonzero exactly in the same blocks,
+since the restrictions of \(U\) are invertible. Denote the total
+dimension of the active blocks by \(D\). The diagonal block contributes
+\(d\) exactly when \(c>0\). Off the diagonal the symmetric union
+\((I\times J)\cup(J\times I)\) has size \(2ab-c^2\), and removing
+its diagonal entries leaves \(2ab-c^2-c\) ordered coordinates. Thus
+\[
+ D=2ab-c^2-c+d\,\mathbf 1_{\{c>0\}} .
+\]
+Put \(s=(a-1)+(b-1)\). For \(c=0\), the difference
+\(D-2s-2=2(a-1)(b-1)\) is nonnegative. For \(c\geq1\), it is
+\[
+ (d-4)+(c-2)(c-3)
+     +2\big((a-1)(b-1)-(c-1)^2\big)\geq0.
+\]
+Here \(a,b\geq c\) and the middle product is nonnegative for integral
+\(c\). Apply the same bound to the supports of \(u,v\), writing
+\(s'\) for the sum of their sizes minus two. The common active
+dimension \(D\) satisfies \(D\geq s+s'+2\).
+
+Divide each factor by one chosen nonzero coordinate. The four normalized
+factors require \(s+s'\) complex parameters and the relation between the
+two normalized product vectors requires one further scalar \(\lambda\).
+In this notation the relation is \(Uz=\lambda w\). In each active
+block, choose a coordinate \(j\) with \(z_j\ne0\). In every row \(i\)
+of that block, the relation determines the one allowed matrix entry
+\(U_{ij}\) by
+\[
+ U_{ij}=\frac{\lambda w_i-\sum_{\ell\ne j}U_{i\ell}z_\ell}{z_j}.
+\]
+The sum uses the other entries of row \(i\) in its block. All entries
+of \(U\) therefore lie in the field generated over \(K\) by the
+\(N-D\) remaining allowed entries and at most \(s+s'+1\) product
+parameters. This field is generated by at most \(N-1\) elements, which
+contradicts the transcendence degree bound. Consequently the assembled
+\(U\) has the required property. The unrestricted obstruction of
+Chen et al.~\cite[Theorem~2]{chen} excludes every equal dimension
+below four.
+\end{proof}
+
+\section{Formal verification}
+
+For \(d=4\) the construction uses one block of size four and six blocks
+of size two, giving \(40\) real Cayley coordinates. The Lean4Human
+proof at \href{https://github.com/lean4human/L4H-20261211-192526-0AA1-UniversalEntanglersWithLocalDiagonalOrthogonalInvariance/blob/e6531075d1b79fba2125b0f90e4cea8ef9711f83/lean/proofs/proposition/Solution.lean}{the verified solution commit}
+proves the existence assertion in this dimension. Its
+\nolinkurl{normalized_incidence_small_field} and
+\nolinkurl{coordinates_exclude_small_field} supply the decisive
+field-generation and independence statements. The proof above also
+derives the higher-dimensional statement. The lower-dimensional
+obstruction is taken from~\cite{chen}.
+
+\section*{Contributions and methods}
+
+The accepted proof was submitted by Zijing Xu's GitHub account
+\texttt{ryanhumesg}. In the current follow-up, Zijing Xu used Codex
+(GPT-6) through Lean4Human to check the correspondence with the source
+question and prepare this private mathematical draft. The Omega
+Institute's research workflow traced the frozen proposition and the
+formal proof to their public verification records and checked the
+support count in the written argument. Lean4Human supplied the original
+proof checking and repository infrastructure.
+
+\begin{thebibliography}{9}
+\bibitem{singh}
+S. Singh and I. Nechita,
+\emph{Diagonal unitary and orthogonal symmetries in quantum theory:
+II. Evolution operators},
+J. Phys. A: Math. Theor. \textbf{55} (2022), 255302.
+\url{https://doi.org/10.1088/1751-8121/ac7017}.
+
+\bibitem{chen}
+J. Chen, R. Duan, Z. Ji, M. Ying and J. Yu,
+\emph{Existence of universal entangler},
+J. Math. Phys. \textbf{49} (2008), 012103.
+\url{https://doi.org/10.1063/1.2829895}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Zijing Xu and The Omega Institute.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
